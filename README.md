@@ -1,10 +1,39 @@
-# Astro Starter Kit: Minimal
+# Delica L300 — repair, parts and camper build reference
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Unofficial repair and parts reference for the **1991–92 Mitsubishi Delica / L300 Starwagon**
+(P25W, 4D56 2.5L diesel, 4WD), plus the build notes for a 12V camper conversion.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Documentation for these vans is scattered, often Japanese-only, and the Australian parts
+catalogues list the RWD Express far more readily than the 4WD Starwagon. This repo is an
+attempt to write down what actually fits, what actually works, and what turned out to be
+wrong.
+
+**→ [`KNOWLEDGE.md`](KNOWLEDGE.md) is the index to everything.**
+
+| | |
+|---|---|
+| Repair guides | [`src/content/guides/`](src/content/guides/) — 10 guides, 4WD-specific where it matters |
+| 12V camper electrical | [`van-electrical/ELECTRICAL.md`](van-electrical/ELECTRICAL.md) |
+| Live project state | [`HANDOVER.md`](HANDOVER.md) |
+
+Built with Astro. Everything below is the framework boilerplate.
+
+> **Note for contributors and agents:** this repository is public. Vehicle identity and
+> credentials are kept out of it — see the warning at the top of `KNOWLEDGE.md`.
+
+---
+
+<!-- toc:start -->
+<details open>
+<summary><strong>Contents</strong></summary>
+
+- [🚀 Project Structure](#-project-structure)
+- [🧞 Commands](#-commands)
+- [👀 Want to learn more?](#-want-to-learn-more)
+
+</details>
+<!-- toc:end -->
+
 
 ## 🚀 Project Structure
 

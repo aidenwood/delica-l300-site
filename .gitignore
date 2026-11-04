@@ -25,3 +25,10 @@ pnpm-debug.log*
 
 # Local Netlify folder
 .netlify
+
+# private — vehicle identity, sheet URL, service account (public repo)
+PRIVATE.local.md
+*.local.md
+
+# scanned source manuals — index + cite them in MANUAL-INDEX.md, do not commit full scans
+references/manual/

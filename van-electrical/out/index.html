@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delica L300 — 12V Electrical Plan</title>
+<style>
+  :root{
+    --bg:#0c0f13; --panel:#141921; --line:#232b36; --ink:#e7ecf3; --dim:#8a97a8;
+    --pos:#ff5a4d; --neg:#5c6a7d; --sig:#47B1CC; --ok:#4ade80; --warn:#f5b547;
+    --future:#7c6cff; --bad:#ff5a4d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:ui-sans-serif,-apple-system,"SF Pro Text",Inter,system-ui,sans-serif}
+  header{padding:28px 32px 14px;border-bottom:1px solid var(--line)}
+  h1{margin:0;font-size:22px;letter-spacing:-.02em}
+  header p{margin:6px 0 0;color:var(--dim);font-size:13px;max-width:980px;line-height:1.6}
+  .wrap{padding:24px 32px 90px;max-width:1960px}
+  .legend{display:flex;gap:22px;flex-wrap:wrap;margin:18px 0 12px;font-size:12px;color:var(--dim)}
+  .legend span{display:flex;align-items:center;gap:7px}
+  .sw{width:22px;height:3px;border-radius:2px;display:inline-block}
+  .box{width:13px;height:13px;border-radius:3px;display:inline-block;border:1.5px solid}
+  .board{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:auto}
+  svg{display:block}
+  #dia{min-width:1920px}
+  #plan{min-width:1500px}
+  h2{font-size:14px;text-transform:uppercase;letter-spacing:.12em;color:var(--dim);
+     margin:38px 0 12px;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .card h3{margin:0 0 12px;font-size:15px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;color:var(--dim);font-weight:600;font-size:11px;text-transform:uppercase;
+     letter-spacing:.08em;padding:6px 8px;border-bottom:1px solid var(--line)}
+  td{padding:7px 8px;border-bottom:1px solid #1b212b;vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .num{font-variant-numeric:tabular-nums;color:#cdd7e4}
+  ol,ul{margin:0;padding-left:20px;font-size:13.5px;line-height:1.75}
+  ol li,ul li{margin-bottom:7px}
+  .tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:999px;
+       border:1px solid var(--line);color:var(--dim);margin-left:6px;vertical-align:1px;
+       text-transform:uppercase;letter-spacing:.06em}
+  .tag.have{color:var(--ok);border-color:#1e4030;background:#10261c}
+  .tag.need{color:var(--warn);border-color:#453613;background:#2a2008}
+  .tag.future{color:var(--future);border-color:#2e2a52;background:#1a1733}
+  .tag.check{color:var(--sig);border-color:#17404d;background:#0c2630}
+  .note{font-size:12.5px;color:var(--dim);line-height:1.7;margin-top:10px}
+  .crit{border-left:3px solid var(--pos);padding-left:14px}
+  .danger{border:1px solid #4a1f1c;background:#1a1012}
+  .danger h3{color:#ff8a7e}
+  b{color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>Delica L300 — 12V house system</h1>
+  <p>Built from the actual Amazon orders. Green = you have it &middot; amber = still to buy &middot; purple dashed = later stage.
+     Red lines = positive, grey = negative, blue = signal. Three things in the delivered pile need a decision before you
+     start cutting — see <b>Problems with what arrived</b> below.</p>
+</header>
+
+<div class="wrap">
+
+  <div class="legend">
+    <span><i class="box" style="border-color:#4ade80;background:#10261c"></i> Have it</span>
+    <span><i class="box" style="border-color:#f5b547;background:#2a2008"></i> Still to buy</span>
+    <span><i class="box" style="border-color:#7c6cff;background:#1a1733"></i> Stage 2</span>
+    <span><i class="sw" style="background:var(--pos)"></i> Positive</span>
+    <span><i class="sw" style="background:var(--neg)"></i> Negative</span>
+    <span><i class="sw" style="background:var(--sig)"></i> Signal</span>
+  </div>
+
+  <div class="board"><svg id="dia" width="1920" height="900" viewBox="0 0 1920 900"></svg></div>
+
+  <h2>Plan view — where everything sits</h2>
+  <p class="note" style="margin:0 0 12px">Top-down, nose to the left. <b>Every dimension here is a guess</b> until you
+    send me the real ones — see <b>Measure these seven things</b> below. The cut list is generated from these numbers,
+    so correcting them corrects the whole schedule.</p>
+  <div class="board"><svg id="plan" width="1500" height="660" viewBox="0 0 1500 660"></svg></div>
+
+  <h2>Measure these seven things</h2>
+  <div class="grid">
+    <div class="card crit">
+      <h3>Then I'll finalise every cable length</h3>
+      <ol>
+        <li><b>Back of driver's seat → centre of the battery box</b> (you said ~50 cm — confirm).</li>
+        <li><b>Battery → where the fuse block board will mount.</b> This is the shortest, fattest run in the van and
+          it sets the 8 AWG cut lengths.</li>
+        <li><b>Battery → the fridge's Anderson socket</b>, measured along the route the cable actually takes
+          (down, along the floor, up) — not the straight line.</li>
+        <li><b>Total bed length</b>, and <b>how far the pull-out section travels</b> when it slides to the passenger
+          side. That travel distance is the service loop for the under-bed lights.</li>
+        <li><b>Passenger-side drawer unit</b> — length along the van, and distance from its front edge back to the
+          battery.</li>
+        <li><b>Interior height at the ceiling</b> where the COB strip runs, and the strip's planned route.</li>
+        <li><b>Where the USB panel mounts</b> — on the bedside table, the drawer face, or the wall?</li>
+      </ol>
+      <p class="note">Measure along the route, add 15% for bends and dressing, then round up to the next 100 mm.
+        A cable 200 mm too long gets coiled. A cable 50 mm too short gets re-crimped at 11pm.</p>
+    </div>
+    <div class="card">
+      <h3>Before you crimp anything</h3>
+      <ul>
+        <li><b>Cut long, crimp one end, fit it, then cut the second end in place.</b> Pre-cutting both ends from a
+          drawing is how you end up with a bin of expensive offcuts. Crimp the Anderson that lives at the fixed end
+          first.</li>
+        <li><b>Anderson contacts won't crimp 14 AWG properly.</b> The SB50-style contacts in those kits are made for
+          10–12 AWG. On 14 AWG the strand bundle rattles around in the barrel and the crimp pulls out. For the fridge,
+          either run 12 AWG to the Anderson or double the 14 AWG strands back on themselves to fill the barrel —
+          then solder <em>and</em> crimp it.</li>
+        <li><b>Don't put Andersons on the light circuits.</b> They're 50 A connectors on a 1 A load — bulky, and the
+          crimp is the weak point. Use spade terminals or a small 2-pin waterproof connector for anything under 5 A.</li>
+        <li><b>Stamp or label both ends of every cable before it goes in.</b> Not after. The moment it disappears
+          behind a panel, an unlabelled cable costs an hour to identify.</li>
+        <li>Heat shrink every crimp with the adhesive-lined 3:1 you bought — that's what it's for.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Do you need copper 18 AWG? No — but you're short on 14 AWG</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Don't buy 18 AWG at all</h3>
+      <p class="note" style="font-size:13.5px;color:#cdd7e4">
+        The only job 18 AWG has in this build is the <b>tailgate switch wire</b> — a signal line carrying
+        milliamps. The CCA you already have is perfectly adequate for that, because the objection to CCA is
+        resistance and crimp creep under load, and there is no load.
+      </p>
+      <p class="note">Simpler still: use 14 AWG offcuts for the switch and keep the CCA roll in the shed for
+        low-voltage odd jobs. One less cable type in the van means one less thing to grab the wrong reel of at
+        the wrong moment.</p>
+    </div>
+    <div class="card danger">
+      <h3>The real gap: 14 AWG, and it's tight</h3>
+      <table>
+        <tbody>
+          <tr><td>You have</td><td class="num">20 m (66 ft) twin tinned OFC</td></tr>
+          <tr><td>Cut list needs</td><td class="num">~17 m across six runs</td></tr>
+          <tr><td>Margin</td><td class="num" style="color:#ff8a7e"><b>~3 m</b></td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="font-size:13px;color:#d9c7c4">
+        Three metres of slack on a seventeen-metre job, on a first build, is not margin — it's one mis-measured
+        boot run away from a stalled weekend. The boot run alone is 5 m and it's the one most likely to need
+        re-routing once you see where the trim actually goes.
+      </p>
+      <p class="note" style="font-size:13px;color:#d9c7c4">
+        <b>Order a second 20 m roll of the same 14 AWG tinned twin</b>, and a few metres of <b>12 AWG</b> for the
+        fridge Anderson. That's the shopping list — not 18 AWG.
+      </p>
+    </div>
+  </div>
+
+  <h2>Anderson + cable cut list</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>#</th><th>Run</th><th>Cable</th><th>Length *</th><th>End A</th><th>End B</th><th>Stamp</th></tr></thead>
+      <tbody id="cutlist"></tbody>
+    </table>
+    <p class="note">* Provisional — based on the guessed layout above. <b>Do not cut to these yet.</b>
+      Lengths include a 15% dressing allowance and are rounded up to the next 100 mm.</p>
+  </div>
+
+  <h2>Solar — already on the van</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>✓ LiFePO4 profile confirmed — lithium is go</h3>
+      <p class="note" style="font-size:13px">
+        That was the gate. The controller can charge lithium correctly, so the house battery can be a LiFePO4 and
+        you get the full usable capacity instead of the 50% you'd get from lead-acid.
+      </p>
+      <table style="margin-top:10px">
+        <thead><tr><th>Setting</th><th>LiFePO4 value</th></tr></thead>
+        <tbody>
+          <tr><td>Absorption / bulk</td><td class="num">14.2 – 14.6 V</td></tr>
+          <tr><td>Float</td><td class="num">13.5 V (or disabled)</td></tr>
+          <tr><td>Equalisation</td><td class="num"><b>OFF</b> — lead-acid only, damages lithium</td></tr>
+          <tr><td>Temp compensation</td><td class="num"><b>OFF</b> — lead-acid only</td></tr>
+          <tr><td>Low-voltage cutoff</td><td class="num">leave to the battery's BMS</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><b>Set the DC-DC charger to exactly the same numbers</b> when you buy it. Two chargers on one
+        busbar with different absorption voltages will push against each other — the higher one does all the work and
+        the lower one sits there thinking the battery is already full.</p>
+      <p class="note">Confirm <b>equalisation is actually off</b>, not just unselected. Some controllers run a periodic
+        equalise on a timer regardless of profile, and that's a deliberate overvoltage cycle a lithium pack has no
+        use for.</p>
+    </div>
+    <div class="card crit">
+      <h3>Rewiring it into this system</h3>
+      <ol>
+        <li><b>Its negative must land on the LOAD side of the shunt</b>, same as everything else. If the solar
+          controller returns straight to the chassis or the battery post, every amp it puts in is invisible to the
+          shunt and your state-of-charge drifts upward until it's meaningless.</li>
+        <li><b>Battery first, panel second.</b> Solar controllers read the system voltage off the battery to work out
+          whether they're on 12 V or 24 V. Connect the battery side before the PV side, every time, including after
+          any service work.</li>
+        <li><b>Don't use the controller's "load" output</b> for the fuse block. It's a low-current terminal with its
+          own low-voltage cutoff that will switch your fridge off at a voltage you didn't choose. Loads come off the
+          fuse block, always.</li>
+        <li><b>Fuse the controller's battery output</b> on its way to the positive busbar, sized to the controller's
+          rating, not the panel's.</li>
+        <li>Solar and the DC-DC can both feed the busbar at the same time — they just share the work. Set both to the
+          same lithium profile so they don't fight over the absorption voltage.</li>
+        <li><b>Check what it's currently wired to.</b> If it's been charging the starter battery, that connection
+          comes off when the house battery goes in — otherwise you've bridged the two batteries through the
+          controller, which defeats the whole point of having a DC-DC.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2>150 W doesn't cover the fridge — upgrade before you rely on it</h2>
+  <div class="grid">
+    <div class="card danger">
+      <h3>The maths is uncomfortably close</h3>
+      <table>
+        <tbody>
+          <tr><td>Panel</td><td class="num">150 W</td></tr>
+          <tr><td>QLD peak sun hours</td><td class="num">~4.5 h/day average</td></tr>
+          <tr><td>Real-world derate</td><td class="num">×0.75 — heat, angle, dirt, cable</td></tr>
+          <tr><td>Realistic harvest</td><td class="num">~500 Wh → <b>~42 Ah/day</b></td></tr>
+          <tr><td>Daily consumption</td><td class="num"><b>~48 Ah/day</b></td></tr>
+          <tr><td>Net</td><td class="num" style="color:#ff8a7e"><b>−6 Ah/day</b></td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="font-size:13px;color:#d9c7c4">
+        Flat roof mounting, a bit of shade, or a hot week and that gap widens fast. Parked up for a few days without
+        driving, the battery slowly walks down and the fridge is the thing that tells you.
+      </p>
+      <p class="note" style="font-size:13px;color:#d9c7c4">
+        It's fine while you're driving — the DC-DC covers everything. The shortfall only bites when the van sits
+        still, which is exactly when you're camped.
+      </p>
+    </div>
+    <div class="card crit">
+      <h3>Before you buy more panel — check the controller's amp rating</h3>
+      <ul>
+        <li><b>The controller caps how much panel you can add</b>, not the roof space. 150 W is ~12.5 A at 12 V.
+          A 20 A controller tops out around <b>240 W</b>; a 30 A around <b>360 W</b>. Exceed it and it either
+          current-limits (wasting the panel you paid for) or cooks.</li>
+        <li><b>Target 300–400 W.</b> That gives you ~85–110 Ah/day, which covers the fridge with real margin and
+          means you can sit still for a week without thinking about it.</li>
+        <li><b>Find out if it's MPPT or PWM</b> while you're reading the label. MPPT gets 20–30% more out of the same
+          panel and lets you wire in series; PWM forces parallel and matches panel voltage to battery voltage,
+          throwing the difference away. If it's PWM, upgrading the controller may be better value than more panel.</li>
+        <li><b>The existing PV cable is sized for 150 W.</b> Double the panel and you double the current — check the
+          gauge before you add, or the new panel's gains disappear into volt drop on the roof.</li>
+        <li>Keep the 150 W when you upgrade. A second panel in parallel is cheaper than replacing it, as long as the
+          controller has the headroom.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Battery sizing — the next decision</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>What you actually use in a day</h3>
+      <table>
+        <thead><tr><th>Load</th><th>Draw</th><th>Hours/day</th><th>Ah/day</th></tr></thead>
+        <tbody id="daily"></tbody>
+      </table>
+      <p class="note">The fridge is the whole budget — everything else is rounding. It cycles rather than runs, so
+        a ~4 A compressor averages closer to 30 Ah/day in warm weather, more in a Queensland summer with the van
+        closed up.</p>
+    </div>
+    <div class="card crit">
+      <h3>Go 100 Ah</h3>
+      <p class="note" style="font-size:13.5px;color:#cdd7e4">
+        At roughly <b>50 Ah/day</b>, a 100 Ah LiFePO4 gives you <b>two days of no charging at all</b> — no sun, no
+        driving — and you're still only at 100% depth of discharge across those two days, which lithium handles
+        without complaint. With the solar on the roof doing anything at all, you simply don't run out.
+      </p>
+      <ul>
+        <li><b>50 Ah is too tight.</b> One overcast day parked up and you're into the BMS cutoff, which means the
+          fridge stops and you find out by opening it.</li>
+        <li><b>200 Ah is money you won't use</b> unless an inverter or a diesel heater is coming. It's double the
+          weight and double the cost to solve a problem you don't have.</li>
+        <li>Get one with a <b>built-in low-temperature charge cutoff</b>. Charging lithium below 0 °C plates the
+          cells and permanently kills capacity. You're in QLD so it's rare — but it's a feature that costs nothing
+          and protects against the one night it matters.</li>
+        <li>Bluetooth on the battery is genuinely useful alongside the shunt — it tells you cell balance and
+          temperature, which the shunt can't see.</li>
+        <li><b>It must be physically restrained.</b> 100 Ah is ~11 kg, and behind the driver's seat in a stop it
+          becomes a projectile. Box it or strap it properly, not a cargo net.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Photo shot list for tomorrow</h2>
+  <div class="card">
+    <p class="note" style="margin:0 0 10px;font-size:13.5px;color:#cdd7e4">Get these in one pass and I can finalise
+      the cut list and the fuse schedule without another round trip. Labels and model numbers, not glamour shots —
+      and get close enough that the small print is readable.</p>
+    <ol id="shotlist"></ol>
+  </div>
+
+  <h2>Boot-frame lights — DL1 and DL2</h2>
+  <div class="card crit">
+    <p class="note" style="font-size:13.5px;color:#cdd7e4">
+      Mounting them <b>low in the boot frame</b> rather than on the tailgate itself is the right call — the cable
+      stays on the fixed structure, so there's no hinge to flex it to death. The tailgate just swings up and reveals
+      them. Nothing in this build has a moving cable now, which removes the biggest long-term failure mode.
+    </p>
+    <ul>
+      <li><b>Put a plunger or reed switch on the tailgate</b> so they come on when it opens. It's a two-wire job and
+        it's the difference between a nice feature and one more switch to remember in the dark with your hands full.
+        Wire a manual rocker in parallel so you can have them on with the tailgate shut.</li>
+      <li><b>Mind the water line.</b> The rear of a van is the wettest, dirtiest spot in it. Keep the lights and
+        every join <b>inside the tailgate seal</b>, and run the cable along the top of the frame rather than the
+        bottom where water tracks.</li>
+      <li>Aim them down and slightly out. Low lights pointed at the floor light the ground where you're standing at
+        the open tailgate — that's the job. Pointed up they'll dazzle you.</li>
+      <li>Same circuit as the bedside pair, but <b>run them as a separate leg</b> off the fuse way. One cable fault
+        at the wet end shouldn't take out your bedside lights too.</li>
+      <li>Test them with the tailgate open <em>and</em> closed before lining the panels. A light that's only
+        accessible with the trim off is a light you'll never service.</li>
+    </ul>
+  </div>
+
+  <h2>Problems with what arrived</h2>
+  <div class="grid">
+    <div class="card danger">
+      <h3>1. The 18 AWG wire is CCA — don't use it for power</h3>
+      <p class="note" style="font-size:13px;color:#d9c7c4">
+        <b>"PVC CCA"</b> = copper-clad aluminium. It's aluminium with a copper skin, so it carries roughly
+        <b>61%</b> of the current of real copper for the same size, and it <b>cold-flows under a crimp</b> — the
+        terminal that felt tight on install goes loose and high-resistance months later, which is how a wire gets
+        hot behind a wall you can't reach.
+      </p>
+      <p class="note" style="font-size:13px;color:#d9c7c4">
+        It's also 18 AWG (0.82 mm²), which is tiny. Use it only for <b>switch signal wires</b> — a rocker to a relay,
+        the dimmer's control side — where current is near zero. Every circuit that actually carries load uses the
+        <b>14 AWG tinned OFC</b> you bought, which is the right stuff.
+      </p>
+    </div>
+    <div class="card danger">
+      <h3>2. The dimmer may be undersized for the strip</h3>
+      <p class="note" style="font-size:13px;color:#d9c7c4">
+        The Clearhill panel is <b>60 W</b>. A 5 m 528-LED/m COB strip is typically <b>10–14 W/m</b>, so
+        <b>50–70 W</b> — it could be right on the limit or 15% over it. A PWM dimmer run at its ceiling gets hot,
+        and hot is how the MOSFET fails on.
+      </p>
+      <p class="note" style="font-size:13px;color:#d9c7c4">
+        <b>Measure it before you install.</b> Hook the strip straight to 12 V at full brightness with a clamp meter
+        or the shunt, and read the amps. Under 4.5 A you're fine. Over 5 A, either run only part of the strip through
+        the dimmer or buy a bigger one. Don't guess from the listing.
+      </p>
+    </div>
+    <div class="card danger">
+      <h3>3. Still no house battery</h3>
+      <p class="note" style="font-size:13px;color:#d9c7c4">
+        Solar is already on the van, so generation is covered. But there's still <b>no house battery, no DC-DC
+        charger, no busbars and no main fuse</b> — you have a complete distribution and lighting system with nothing
+        to store the power in.
+      </p>
+      <p class="note" style="font-size:13px;color:#d9c7c4">
+        Fine as a sequence — the fuse block and lighting bench-test without it. But the battery is the decision that
+        sizes everything else, and the solar controller's lithium profile decides whether you can even use a lithium
+        one. Settle that first.
+      </p>
+    </div>
+  </div>
+
+  <h2>The good news — the 8 AWG is enough</h2>
+  <div class="card">
+    <p class="note" style="font-size:13.5px;color:#cdd7e4">
+      The original plan called for 2 B&amp;S (35 mm²) battery cable. <b>You don't need it.</b> Add up every load in this
+      van and the realistic peak is about <b>28 A</b>, with no inverter in the build. The 8 AWG twin you already have
+      (8.4 mm², good for 50–60 A on short runs) covers the entire trunk — battery to fuse, fuse to isolator, isolator
+      to busbar, busbar to fuse block, and the DC-DC run.
+    </p>
+    <p class="note">
+      That saves you the heavy cable, the hydraulic crimper, and the 125 A terminal fuse. The main fuse drops to a
+      <b>60 A ANL or MIDI</b>, and the whole thing stays crimpable with hand tools. If an inverter ever goes in, that's
+      when the heavy cable conversation comes back — and it gets its own direct battery feed, not a share of this one.
+    </p>
+  </div>
+
+  <h2>Circuit schedule</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Way</th><th>Circuit</th><th>Amps @12V</th><th>Fuse</th><th>Cable</th><th>Status</th></tr></thead>
+      <tbody id="circuits"></tbody>
+    </table>
+    <p class="note">Fuses come from the 420-piece kit. The fuse protects the <em>cable</em>, not the device —
+      never fit a bigger fuse to stop one blowing.</p>
+  </div>
+
+  <h2>Volt drop — the two runs to watch</h2>
+  <div class="grid">
+    <div class="card crit">
+      <h3>14 AWG is fine for most of it, marginal for two</h3>
+      <table>
+        <thead><tr><th>Circuit</th><th>Amps</th><th>Run</th><th>Drop</th><th>Verdict</th></tr></thead>
+        <tbody id="drops"></tbody>
+      </table>
+      <p class="note">Target is under 3% (0.36 V). The COB strip and the USB panel are the two that push past it on
+        14 AWG, purely because of the current.</p>
+    </div>
+    <div class="card">
+      <h3>What to do about it</h3>
+      <ul>
+        <li><b>USB panel:</b> mount it close to the fuse block. Keep the run under 2 m each way and it's inside spec.
+          It only hits 9 A when all four ports are charging flat-out, which is rare — but design for it anyway.</li>
+        <li><b>COB strip:</b> run 8 AWG from the dimmer up to a junction near the strip, then 14 AWG for the last
+          stretch. Or just keep the dimmer close to the strip rather than at the fuse block.</li>
+        <li><b>Everything else</b> — downlights, fridge, fan, pump — is comfortably inside spec on 14 AWG.</li>
+        <li>A volt drop on LEDs doesn't trip anything. It shows up as the far end of the strip being visibly dimmer
+          and slightly warmer in colour than the near end. On a 2700 K warm white that's noticeable.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Parts — what you have, what's missing</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Delivered</h3>
+      <table><tbody id="have"></tbody></table>
+    </div>
+    <div class="card">
+      <h3>Still to buy</h3>
+      <table><tbody id="need"></tbody></table>
+    </div>
+  </div>
+
+  <h2>Fuse block — tutooper 12-way marine</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>What the unit gives you</h3>
+      <table>
+        <tbody>
+          <tr><td>Ways</td><td class="num">12 — using 6, six spare</td></tr>
+          <tr><td>Fuse type</td><td class="num">standard blade (ATO/ATC)</td></tr>
+          <tr><td>Negative bus</td><td class="num">built in — 12 screw terminals</td></tr>
+          <tr><td>Blown-fuse LED</td><td class="num">per way, lights when that fuse goes</td></tr>
+          <tr><td>Body</td><td class="num">93 × 45 × 124 mm + clear lid</td></tr>
+          <tr><td>Rating</td><td class="num">confirm total amps printed on the box</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Blocks in this class are usually around 100 A total, but I haven't seen the printing on yours.
+        Read it before you commit to the 60 A feed. Nothing here comes near 30 A on a single way, so only the
+        total matters.</p>
+    </div>
+    <div class="card crit">
+      <h3>How it changes the wiring</h3>
+      <ol>
+        <li><b>Every load is two-core back to one place.</b> Positive to its fuse way, negative to the matching screw
+          on the block's own − bus. No separate negative run per load — that's what the 14 AWG twin is for.</li>
+        <li>The block's − bus gets <em>one</em> cable out to the negative busbar → shunt load side. It carries every
+          load's return, so size it for the whole block, not one circuit. 8 AWG.</li>
+        <li>Feed the + stud from the positive busbar through the 60 A fuse. The block has no main fuse of its own.</li>
+        <li><b>Mount it vertically with 100 mm clear above the lid</b> or you can't get the cover off to change a fuse.</li>
+        <li>"Marine waterproof" means splash-resistant with the lid shut. Keep it inside the cabin, not under the floor.</li>
+        <li>The LEDs sit across each fuse, so a blown fuse can trickle a few mA through the load and make a light glow
+          faintly instead of going dark. That's the indicator working, not a fault.</li>
+        <li>Label every way on the lid as you wire it.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2>Lighting</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>illuburg COB strip — 5 m, 2700 K, CRI90+</h3>
+      <table>
+        <tbody>
+          <tr><td>Length</td><td class="num">5 m, one strip</td></tr>
+          <tr><td>Density</td><td class="num">528 LEDs/m COB — continuous, no dots</td></tr>
+          <tr><td>Draw</td><td class="num">~50–70 W → 4.2–5.8 A — MEASURE IT</td></tr>
+          <tr><td>Max unbroken run</td><td class="num">5 m. You're exactly at it.</td></tr>
+          <tr><td>Circuit</td><td class="num">way 1, 10 A, via dimmer channel 1</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><b>Feed it from both ends.</b> At a full 5 m you're at the limit where the tail end goes dim and
+        colour-shifts — and CRI90+ 2700 K is exactly the kind of light where you'd notice. Run the positive to both
+        ends of the strip; it costs you one extra length of wire and fixes it completely.</p>
+      <p class="note">Cut only on the marked lines, and <b>solder the joins</b>. The clip-on connectors that come with
+        COB tape are the number-one cause of a section going flickery after a year of corrugations.</p>
+      <p class="note">Self-adhesive backing will not survive a van roof. Clean with isopropyl, then back it up with
+        aluminium channel or mounting clips every 300 mm. The adhesive lets go in summer heat.</p>
+    </div>
+    <div class="card">
+      <h3>Obeaming downlights — 4 of them</h3>
+      <table>
+        <tbody>
+          <tr><td>Count</td><td class="num">4</td></tr>
+          <tr><td>DL1 + DL2</td><td class="num">low in the boot frame, rear</td></tr>
+          <tr><td>DL3 + DL4</td><td class="num">bedside table / drawers</td></tr>
+          <tr><td>Draw each</td><td class="num">~3 W → 0.25 A</td></tr>
+          <tr><td>Total</td><td class="num">12 W → 1.0 A</td></tr>
+          <tr><td>Circuit</td><td class="num">way 2, 5 A — two separate legs</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Good split: the COB does the ambient light above head, these do the low task light — one pair
+        where you stand at the open tailgate, one pair where you actually reach for things at night. Separate fuse
+        from the strip, so a dimmer failure never leaves you in the dark.</p>
+      <p class="note"><b>Check whether they're dimmable before you wire them.</b> Your dimmer panel has two knobs —
+        if they dim, channel 2 is theirs. If they don't, they go straight to the fuse block on a rocker and channel 2
+        stays spare.</p>
+      <p class="note"><b>Under-bed lighting is deferred</b> to an LED strip later. Keep fuse way 5 free for it and
+        leave a draw string or spare conductor along the bed frame now, while the structure is still open —
+        retro-fitting a cable under a built bed is a genuinely miserable afternoon.</p>
+    </div>
+  </div>
+
+  <h2>Build order</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Bench first, van second</h3>
+      <ol>
+        <li><b>Measure the COB strip's actual draw.</b> Everything about the dimmer depends on this number and it takes
+          two minutes.</li>
+        <li>Check if the downlights dim. Decides whether channel 2 is used or spare.</li>
+        <li>Buy the battery. Capacity sizes the DC-DC, which sizes nothing else — the 8 AWG already covers it.</li>
+        <li>Mount battery, shunt, isolator, busbars and fuse block on a board <em>outside</em> the van. Bench the lot.</li>
+        <li>Shunt + battery + main fuse only. Confirm VictronConnect reads <b>0.0 A</b> with nothing else connected.</li>
+        <li>Negative busbar → shunt load side, chassis bond on. Still 0.0 A.</li>
+        <li>Fuse block in, all ways fused but empty. Still 0.0 A.</li>
+        <li>Run ceiling cable <b>before</b> lining and insulation go back in. Label both ends as you pull.</li>
+        <li>Downlights first — simple, easy to fault-find. Confirm ~1.0 A on the shunt.</li>
+        <li>COB strip and dimmer. Confirm the draw scales smoothly with the knob.</li>
+        <li>DC-DC last, engine off. Start the engine, confirm charge current shows as positive on the shunt.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Where things physically go</h3>
+      <ul>
+        <li><b>Battery, shunt, busbars, fuse block:</b> one board, one place, inside the cabin. Not spread around.</li>
+        <li><b>Isolator switch:</b> somewhere you can reach without unpacking — it's the thing you hit when something
+          smells wrong, and also what you turn off when the van is parked for a month.</li>
+        <li><b>Fuse block:</b> vertical, lid accessible, 100 mm clearance above.</li>
+        <li><b>Shunt:</b> as close to the battery negative post as the cable allows.</li>
+        <li><b>USB panel:</b> close to the fuse block for the volt-drop reason, and where you actually charge things.</li>
+        <li><b>Anderson plugs:</b> use one as a removable link on the DC-DC feed so you can isolate the alternator side
+          without pulling terminals, and put one on the exterior for portable solar later.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Open questions</h2>
+  <div class="card">
+    <ol id="questions"></ol>
+  </div>
+
+</div>
+
+<script>
+/* ---------- data ---------- */
+const S={have:{fill:'#10261c',stroke:'#2f6a4a'},need:{fill:'#241c08',stroke:'#6b5420'},
+         future:{fill:'#171433',stroke:'#3b3470'},plain:{fill:'#1b222c',stroke:'#303a48'}};
+
+const NODES = [
+  {id:'alt',   x:40,  y:120, w:190, h:66, t:'Alternator',        s:'~60–85 A @ 14.4 V', st:'plain'},
+  {id:'sol',   x:40,  y:244, w:190, h:66, t:'Solar panel',       s:'150 W — upgrading', st:'have'},
+  {id:'start', x:40,  y:620, w:190, h:66, t:'Starter battery',   s:'under passenger seat', st:'plain'},
+
+  {id:'dcdc',  x:320, y:120, w:220, h:86, t:'DC-DC charger',     s:'ignition / D+ triggered', st:'need'},
+  {id:'mppt',  x:320, y:258, w:220, h:86, t:'Solar controller',  s:'"solar manager" — model TBC', st:'have'},
+
+  {id:'mfuse', x:660, y:150, w:200, h:60, t:'Main fuse',         s:'60 A ANL / MIDI', st:'need'},
+  {id:'batt',  x:660, y:290, w:200, h:104,t:'House battery',     s:'LiFePO4 — capacity TBC', st:'need'},
+  {id:'shunt', x:660, y:600, w:200, h:80, t:'SmartShunt 500 A',  s:'battery NEGATIVE only', st:'have'},
+
+  {id:'iso',   x:930, y:150, w:180, h:66, t:'Isolator switch',   s:'main battery cut-off', st:'have'},
+
+  {id:'pbus',  x:1180,y:150, w:170, h:72, t:'Positive busbar',   s:'4-stud', st:'need'},
+  {id:'nbus',  x:1180,y:600, w:170, h:72, t:'Negative busbar',   s:'4-stud', st:'need'},
+  {id:'chas',  x:1180,y:772, w:170, h:58, t:'Chassis bond',      s:'load side of shunt', st:'plain'},
+
+  {id:'fuse',  x:1420,y:110, w:240, h:400,t:'Fuse block',        s:'tutooper 12-way marine', st:'have'},
+  {id:'dim',   x:1420,y:600, w:240, h:80, t:'PWM dimmer',        s:'Clearhill 60 W · 2 ch', st:'have'},
+
+  {id:'cob',   x:1740,y:150, w:150, h:68, t:'COB strip',         s:'5 m · 2700 K', st:'have'},
+  {id:'dl',    x:1740,y:248, w:150, h:68, t:'Downlights ×4',     s:'1.0 A total', st:'have'},
+  {id:'usb',   x:1740,y:346, w:150, h:68, t:'USB panel',         s:'108 W · 9 A', st:'have'},
+  {id:'fridge',x:1740,y:444, w:150, h:68, t:'Kings fridge',      s:'Anderson · on slide', st:'have'},
+  {id:'fan',   x:1740,y:542, w:150, h:68, t:'Roof fan',          s:'~3 A', st:'future'},
+  {id:'pump',  x:1740,y:640, w:150, h:68, t:'Water pump',        s:'~5 A peak', st:'future'},
+];
+
+const WIRES = [
+  {a:'alt',   b:'dcdc', c:'pos', lbl:'8 AWG'},
+  {a:'start', b:'dcdc', c:'sig', lbl:'ignition / D+', lane:96, riser:20, bx:380},
+  {a:'dcdc',  b:'pbus', c:'pos', lbl:'alternator charge · 8 AWG', lane:86, riser:610, bx:1240},
+  {a:'sol',   b:'mppt', c:'pos', lbl:'PV in'},
+  {a:'mppt',  b:'pbus', c:'pos', lbl:'solar charge', lane:40, riser:575, bx:1310},
+  {a:'mppt',  b:'nbus', c:'neg', lbl:'solar − → LOAD side', lane:742, riser:555, inLeft:true},
+
+  {a:'batt',  b:'mfuse',c:'pos', lbl:'', vert:true},
+  {a:'mfuse', b:'iso',  c:'pos', lbl:'8 AWG'},
+  {a:'iso',   b:'pbus', c:'pos', lbl:'8 AWG'},
+
+  {a:'batt',  b:'shunt',c:'neg', lbl:'battery side ONLY', vert:true},
+  {a:'shunt', b:'nbus', c:'neg', lbl:'load side · 8 AWG'},
+  {a:'nbus',  b:'chas', c:'neg', lbl:'', vert:true},
+  {a:'shunt', b:'pbus', c:'sig', lbl:'1 A fused sense +', via:1140},
+
+  {a:'pbus',  b:'fuse', c:'pos', lbl:'60 A · 8 AWG'},
+  {a:'nbus',  b:'fuse', c:'neg', lbl:'− bus · 8 AWG', via:1390},
+
+  {a:'fuse',  b:'dim',  c:'sig', lbl:'ways 1–2', vert:true},
+  {a:'dim',   b:'cob',  c:'pos', lbl:'ch 1', via:1706},
+  {a:'dim',   b:'dl',   c:'pos', lbl:'ch 2?', via:1706},
+  {a:'fuse',  b:'usb',  c:'pos', lbl:'15 A'},
+  {a:'fuse',  b:'fridge',c:'pos',lbl:'15 A'},
+  {a:'fuse',  b:'fan',  c:'fut', lbl:'10 A'},
+  {a:'fuse',  b:'pump', c:'fut', lbl:'10 A'},
+];
+
+const CIRCUITS = [
+  ['1','COB strip — via dimmer ch 1','4.2–5.8','10 A','14 AWG *','have'],
+  ['2','Downlights ×4 — boot + bedside','1.0','5 A','14 AWG','have'],
+  ['3','USB / charging panel','9.0','15 A','14 AWG *','have'],
+  ['4','Kings fridge — Anderson','4.0','15 A','14 AWG','have'],
+  ['5','Under-bed LED strip','—','10 A','14 AWG','future'],
+  ['6','Roof fan / water pump','3–5','10 A','14 AWG','future'],
+  ['7–12','Spare','—','—','—',''],
+];
+
+const DROPS = [
+  ['COB strip','5.8 A','6 m','0.58 V — 4.8%','over spec — see fix'],
+  ['USB panel','9.0 A','4 m','0.60 V — 5.0%','over spec — shorten it'],
+  ['Fridge','4.0 A','4 m','0.26 V — 2.2%','fine'],
+  ['Water pump','5.0 A','5 m','0.41 V — 3.4%','fine (intermittent)'],
+  ['Roof fan','3.0 A','6 m','0.30 V — 2.5%','fine'],
+  ['Downlights','1.0 A','7 m','0.12 V — 1.0%','fine'],
+];
+
+const HAVE = [
+  ['illuburg COB LED strip','5 m · 12 V · 2700 K · 528 LED/m · CRI90+'],
+  ['Obeaming LED downlights','4 × 12 V'],
+  ['Clearhill PWM dimmer','60 W · 2 channel · panel mount'],
+  ['tutooper fuse block','12-way marine + negative bus + LEDs'],
+  ['AUSELECT fuse kit','420 pcs · 2 A–40 A blade'],
+  ['Victron SmartShunt','IP65 · 500 A · Bluetooth — arriving Thu'],
+  ['Battery isolator switch','12 V heavy duty rotary'],
+  ['8 AWG twin cable','OFC red/black — the whole trunk'],
+  ['14 AWG twin tinned OFC','20 m — every branch circuit'],
+  ['18 AWG twin CCA','100 ft — SIGNAL WIRE ONLY, see warning'],
+  ['Anderson plugs','20 × — DC-DC link + solar inlet'],
+  ['Heat shrink kit','400 pcs · 3:1 adhesive lined'],
+  ['JINdanju USB panel','108 W · 2 × PD + 2 × QC3.0 + voltmeter'],
+  ['Solar panel','already on the roof'],
+  ['Solar manager / controller','already fitted — MODEL NEEDED'],
+  ['Circlip pliers, casters, tailgate struts','not electrical'],
+];
+
+const NEED = [
+  ['House battery','LiFePO4 — THE decision that gates everything'],
+  ['DC-DC charger','size once the battery is chosen'],
+  ['Positive + negative busbars','4-stud each'],
+  ['60 A ANL or MIDI fuse + holder','mounts near the battery +'],
+  ['Ring terminals / lugs for 8 AWG','and a decent ratchet crimper'],
+  ['Battery box or hold-down','it must not move in a stop'],
+  ['Rocker switches','downlights, and anything not dimmed'],
+  ['Aluminium channel or clips for the strip','adhesive alone will let go'],
+  ['Cable glands, split loom, labels','buy double what you think'],
+  ['12 AWG offcut for the fridge Anderson','14 AWG won\'t crimp into an SB50 contact'],
+  ['Second 20 m roll of 14 AWG tinned twin','you have ~3 m margin on a 17 m job'],
+  ['12 AWG offcut, 3–4 m','for the fridge Anderson'],
+  ['Tailgate plunger or reed switch','so the boot lights come on when it opens'],
+  ['Fuse for the solar controller output','sized to the controller, not the panel'],
+];
+
+const DAILY = [
+  ['Kings fridge','4.0 A','~8 h equivalent','32 Ah'],
+  ['COB strip','5.0 A','1.5 h','7.5 Ah'],
+  ['USB / charging panel','4.0 A avg','2 h','8 Ah'],
+  ['Downlights','1.0 A','1 h','1 Ah'],
+  ['TOTAL','—','—','~48 Ah/day'],
+];
+
+const SHOTLIST = [
+  'Solar controller — the label. Make, model, and especially its AMP rating.',
+  'Solar controller — how it\'s wired right now, both ends, including what the battery side goes to.',
+  'The 150 W panel\'s label on the back, and the PV cable where it enters the van.',
+  'COB strip reel label — the W/m figure. This settles the dimmer question.',
+  'Downlight packaging or the back of one — looking for "dimmable".',
+  'Back of the Clearhill dimmer panel and any rating printed on it.',
+  'Fuse block box — the total amp rating printed on it or the packaging.',
+  'Kings fridge model plate, and its Anderson lead.',
+  'Behind the driver\'s seat where the battery goes — with a tape measure in shot.',
+  'The boot frame where DL1 and DL2 will mount, tailgate open.',
+  'The bedside table / drawer unit, and the bed slide at full extension.',
+  'Wherever the alternator or its B+ is accessible from inside — for the DC-DC run.',
+];
+
+const QUESTIONS = [
+  'What is the COB strip\'s measured draw at full brightness? Everything about the dimmer hangs on it.',
+  'Are the Obeaming downlights dimmable? Decides whether dimmer channel 2 gets used.',
+  'House battery — what capacity are you thinking? 100 Ah is the usual starting point.',
+  'Which Kings fridge is it? The model number gives the real running and startup current.',
+  'Where does the fridge slide live — rear, or alongside the drawers? Sets run 11.',
+  'Where does the battery physically live — under a seat, rear, under floor? Sets every cable length.',
+  'Is there any existing 12V house wiring in the van to integrate with, or clean slate?',
+  'Solar manager — make and model, or a photo of the label. Does it have a lithium profile?',
+  'What is the solar controller currently wired to? If it\'s on the starter battery, that comes off.',
+  'What wattage is the panel on the roof?',
+];
+
+const CUTLIST = [
+  ['1','Battery + → main fuse','8 AWG red','0.3 m','M8 lug','fuse stud','BATT+ FUSE'],
+  ['2','Main fuse → isolator','8 AWG red','0.5 m','fuse stud','switch stud','FUSE ISO'],
+  ['3','Isolator → positive busbar','8 AWG red','0.4 m','switch stud','M6 lug','ISO PBUS'],
+  ['4','Battery − → shunt','8 AWG black','0.3 m','M8 lug','shunt batt side','BATT− SHUNT'],
+  ['5','Shunt → negative busbar','8 AWG black','0.4 m','shunt load side','M6 lug','SHUNT NBUS'],
+  ['6','Negative busbar → chassis','8 AWG black','0.6 m','M6 lug','M8 ring, bare metal','NBUS CHASSIS'],
+  ['7','Positive busbar → fuse block +','8 AWG red','0.5 m','M6 lug','block + stud','PBUS FB+'],
+  ['8','Fuse block − bus → negative busbar','8 AWG black','0.5 m','block − stud','M6 lug','FB− NBUS'],
+  ['9','Alternator → DC-DC in','8 AWG red','2.0 m','alt B+ lug','DC-DC in','ALT DCDC'],
+  ['10','DC-DC out → positive busbar','8 AWG red','1.0 m','DC-DC out','ANDERSON','DCDC PBUS'],
+  ['11','Fuse block way 4 → fridge','12 AWG twin','3.0 m','blade spade','ANDERSON SB50','FRIDGE'],
+  ['12','Fuse block ways 1–2 → dimmer','14 AWG twin','0.4 m','blade spade','dimmer in','FB DIMMER'],
+  ['13','Dimmer ch1 → COB near end','14 AWG twin','1.5 m','dimmer out','soldered','COB A'],
+  ['14','Dimmer ch1 → COB far end','14 AWG twin','5.5 m','dimmer out','soldered','COB B'],
+  ['15','Downlights — bedside pair (DL3/4)','14 AWG twin','3.0 m','blade spade','light leads','DL BEDSIDE'],
+  ['16','Downlights — boot frame (DL1/2)','14 AWG twin','5.0 m','blade spade','light leads','DL BOOT'],
+  ['17','Tailgate switch → boot lights','18 AWG CCA (signal)','1.0 m','plunger switch','junction','TAILGATE SW'],
+  ['18','Fuse block way 3 → USB panel','14 AWG twin','1.5 m','blade spade','panel leads','USB'],
+  ['19','Solar controller + → positive busbar','8 AWG red','1.5 m','controller out','M6 lug','SOLAR+'],
+  ['20','Solar controller − → negative busbar','8 AWG black','1.5 m','controller −','M6 lug','SOLAR−'],
+  ['21','Draw string — under-bed LED (later)','—','bed length','—','—','SPARE UNDERBED'],
+];
+
+/* ---------- plan view ---------- */
+const PLAN = {
+  body:   {x:60,  y:60,  w:1380,h:500},
+  rooms: [
+    {x:60,  y:60,  w:280, h:500, t:'CAB',            s:'engine under the seats', c:'#141a22'},
+    {x:170, y:86,  w:130, h:120, t:"Driver's seat",  s:'', c:'#1b222c'},
+    {x:170, y:414, w:130, h:120, t:'Passenger seat', s:'', c:'#1b222c'},
+    {x:186, y:466, w:100, h:52,  t:'Start batt',     s:'', c:'#20262f'},
+    {x:400, y:80,  w:130, h:150, t:'BATTERY',        s:'+ electrical board', c:'#241c08', b:'#6b5420'},
+    {x:545, y:70,  w:685, h:225, t:'BED — fixed section', s:'', c:'#171d26'},
+    {x:545, y:300, w:685, h:130, t:'BED — slide-out section', s:'', c:'#131a26', b:'#3a4a68', d:1},
+    {x:700, y:478, w:340, h:74,  t:'Bedside table / drawers', s:'over passenger wheel arch', c:'#1b222c'},
+    {x:1050,y:478, w:180, h:74,  t:'Kings fridge',   s:'Anderson', c:'#10261c', b:'#2f6a4a'},
+    {x:1240,y:70,  w:180, h:482, t:'BOOT',           s:'tailgate swings up', c:'#141a22', b:'#3c4a5c'},
+  ],
+  lights: [
+    {x:1330,y:180, t:'DL1', moving:0},
+    {x:1330,y:360, t:'DL2', moving:0},
+    {x:790, y:528, t:'DL3', moving:0},
+    {x:960, y:528, t:'DL4', moving:0},
+  ],
+  strip:  {x1:560, y1:40, x2:1200, y2:40, t:'COB strip — 5 m, above head along the bed, fed from BOTH ends'},
+  notes: [
+    {x:1252, y:252, c:'#4ade80', t:'DL1 + DL2'},
+    {x:1252, y:268, c:'#8a97a8', t:'low, in the'},
+    {x:1252, y:284, c:'#8a97a8', t:'boot frame'},
+    {x:557, y:340, c:'#7c6cff', t:'under-bed LED strip — later, keep fuse way 5 spare for it'},
+    {x:557, y:468, c:'#47B1CC', t:'legroom gap stays clear even with the bed fully out'},
+    {x:1248, y:30,  c:'#ffb86b', t:'SOLAR on the roof ▲'},
+  ],
+  dims: [
+    {x1:300, y1:255, x2:400, y2:255, t:'~50 cm'},
+    {x1:545, y1:596, x2:1230,y2:596, t:'bed length — MEASURE'},
+    {x1:940, y1:452, x2:1230,y2:452, t:'slide travel — MEASURE'},
+  ],
+};
+
+/* ---------- render ---------- */
+const NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('dia');
+const byId=Object.fromEntries(NODES.map(n=>[n.id,n]));
+const COL={pos:'#ff5a4d',neg:'#5c6a7d',sig:'#47B1CC',fut:'#7c6cff'};
+
+function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function txt(tag,attrs,content){const e=el(tag,attrs);e.textContent=content;return e;}
+
+function wirePath(w){
+  const A=byId[w.a],B=byId[w.b];
+  if(w.vert){
+    const x=A.x+A.w/2;
+    const y1=A.y<B.y?A.y+A.h:A.y, y2=A.y<B.y?B.y:B.y+B.h;
+    return {d:`M${x},${y1} L${x},${y2}`, lx:x+10, ly:(y1+y2)/2};
+  }
+  if(w.lane){
+    const rx=w.riser, ly=w.lane, y1=A.y+A.h/2;
+    if(w.inLeft){
+      const ex=B.x-30, cy=B.y+B.h/2;
+      return {d:`M${A.x+A.w},${y1} L${rx},${y1} L${rx},${ly} L${ex},${ly} L${ex},${cy} L${B.x},${cy}`,
+              lx:rx+14, ly:ly-9};
+    }
+    const bx=w.bx||B.x+B.w/2;
+    const by = ly < B.y ? B.y : B.y+B.h;
+    return {d:`M${A.x+A.w},${y1} L${rx},${y1} L${rx},${ly} L${bx},${ly} L${bx},${by}`,
+            lx:rx+14, ly:ly-9};
+  }
+  const x1=A.x+A.w, y1=A.y+A.h/2, x2=B.x, y2=B.y+B.h/2;
+  const mx = w.via || (x1+(x2-x1)/2);
+  if(Math.abs(y1-y2)<2) return {d:`M${x1},${y1} L${x2},${y2}`, lx:(x1+x2)/2, ly:y1-10};
+  return {d:`M${x1},${y1} L${mx},${y1} L${mx},${y2} L${x2},${y2}`, lx:mx+8, ly:(y1+y2)/2};
+}
+
+WIRES.forEach(w=>{
+  const p=wirePath(w), c=COL[w.c];
+  svg.appendChild(el('path',{d:p.d,fill:'none',stroke:c,'stroke-width':w.c==='pos'?3.2:2.2,
+    'stroke-linejoin':'round','stroke-dasharray':w.c==='fut'?'7 6':'',opacity:w.c==='fut'?.75:1}));
+  if(w.lbl) svg.appendChild(txt('text',{x:p.lx,y:p.ly,fill:c,'font-size':11,
+    'font-family':'ui-monospace,monospace',opacity:.95},w.lbl));
+});
+
+NODES.forEach(n=>{
+  const sty=S[n.st]||S.plain, g=el('g',{});
+  g.appendChild(el('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:9,
+    fill:sty.fill,stroke:sty.stroke,'stroke-width':1.6}));
+  g.appendChild(txt('text',{x:n.x+13,y:n.y+24,fill:'#e7ecf3','font-size':13,'font-weight':600},n.t));
+  (n.s||'').split('\n').forEach((line,i)=>{
+    g.appendChild(txt('text',{x:n.x+13,y:n.y+43+i*15,fill:'#93a1b2','font-size':10.5,
+      'font-family':'ui-monospace,monospace'},line));
+  });
+  svg.appendChild(g);
+});
+
+const fb=byId['fuse'];
+CIRCUITS.slice(0,6).forEach((c,i)=>{
+  const y=fb.y+78+i*44;
+  svg.appendChild(el('line',{x1:fb.x+12,y1:y,x2:fb.x+fb.w-12,y2:y,stroke:'#2a4a38','stroke-width':1}));
+  svg.appendChild(txt('text',{x:fb.x+15,y:y+18,fill:'#b6c3d1','font-size':10.5,
+    'font-family':'ui-monospace,monospace'},`${c[0]}  ${c[3].padStart(5)}  ${c[1].split(' — ')[0]}`));
+});
+
+/* tables — DOM built, no innerHTML */
+function row(cells){
+  const tr=document.createElement('tr');
+  cells.forEach(c=>{
+    const td=document.createElement('td');
+    if(c.cls) td.className=c.cls;
+    td.textContent=c.v;
+    if(c.tag){const s=document.createElement('span');s.className='tag '+c.tag;s.textContent=c.tag;td.appendChild(s)}
+    tr.appendChild(td);
+  });
+  return tr;
+}
+const fill=(id,rows)=>{const t=document.getElementById(id);rows.forEach(r=>t.appendChild(row(r)))};
+
+fill('circuits',CIRCUITS.map(r=>[
+  {v:r[0],cls:'num'},{v:r[1],tag:r[5]||undefined},{v:r[2],cls:'num'},
+  {v:r[3],cls:'num'},{v:r[4],cls:'num'}, {v:''}]));
+fill('drops',DROPS.map(r=>[{v:r[0]},{v:r[1],cls:'num'},{v:r[2],cls:'num'},{v:r[3],cls:'num'},{v:r[4]}]));
+fill('have',HAVE.map(r=>[{v:r[0]},{v:r[1],cls:'num'}]));
+fill('need',NEED.map(r=>[{v:r[0]},{v:r[1],cls:'num'}]));
+
+fill('cutlist',CUTLIST.map(r=>[
+  {v:r[0],cls:'num'},{v:r[1]},{v:r[2],cls:'num'},{v:r[3],cls:'num'},
+  {v:r[4],cls:'num'},{v:r[5],cls:'num'},{v:r[6],cls:'num'}]));
+
+/* ---------- plan view render ---------- */
+const pl=document.getElementById('plan');
+pl.appendChild(el('rect',{x:PLAN.body.x,y:PLAN.body.y,width:PLAN.body.w,height:PLAN.body.h,
+  rx:26,fill:'none',stroke:'#3c4a5c','stroke-width':2.5}));
+pl.appendChild(txt('text',{x:76,y:36,fill:'#8a97a8','font-size':11,
+  'font-family':'ui-monospace,monospace'},'◀ NOSE'));
+pl.appendChild(txt('text',{x:1360,y:36,fill:'#8a97a8','font-size':11,
+  'font-family':'ui-monospace,monospace'},'REAR ▶'));
+pl.appendChild(txt('text',{x:76,y:624,fill:'#8a97a8','font-size':11,
+  'font-family':'ui-monospace,monospace'},'TOP EDGE = driver side (right)   ·   BOTTOM EDGE = passenger side (left), drawers + wheel arch'));
+pl.appendChild(txt('text',{x:76,y:642,fill:'#6f7c8d','font-size':10.5,
+  'font-family':'ui-monospace,monospace'},'All dimensions assumed — correct them and the cut list below regenerates.'));
+
+PLAN.rooms.forEach(r=>{
+  pl.appendChild(el('rect',{x:r.x,y:r.y,width:r.w,height:r.h,rx:8,fill:r.c,
+    stroke:r.b||'#2a3341','stroke-width':1.4,'stroke-dasharray':r.d?'8 6':''}));
+  pl.appendChild(txt('text',{x:r.x+12,y:r.y+22,fill:'#cdd7e4','font-size':12,'font-weight':600},r.t));
+  if(r.s) pl.appendChild(txt('text',{x:r.x+12,y:r.y+39,fill:'#8a97a8','font-size':10.5,
+    'font-family':'ui-monospace,monospace'},r.s));
+});
+
+PLAN.lights.forEach(d=>{
+  pl.appendChild(el('circle',{cx:d.x,cy:d.y,r:11,fill:d.moving?'#2a2008':'#10261c',
+    stroke:d.moving?'#f5b547':'#4ade80','stroke-width':2}));
+  pl.appendChild(txt('text',{x:d.x-13,y:d.y+28,fill:d.moving?'#f5b547':'#4ade80','font-size':10,
+    'font-family':'ui-monospace,monospace'},d.t));
+});
+PLAN.notes.forEach(n=>pl.appendChild(txt('text',{x:n.x,y:n.y,fill:n.c,'font-size':10.5,
+  'font-family':'ui-monospace,monospace'},n.t)));
+
+const st=PLAN.strip;
+pl.appendChild(el('line',{x1:st.x1,y1:st.y1,x2:st.x2,y2:st.y2,stroke:'#ffb86b',
+  'stroke-width':4,'stroke-linecap':'round'}));
+pl.appendChild(txt('text',{x:st.x1+8,y:st.y1-10,fill:'#ffb86b','font-size':11,
+  'font-family':'ui-monospace,monospace'},st.t));
+
+PLAN.dims.forEach(d=>{
+  pl.appendChild(el('line',{x1:d.x1,y1:d.y1,x2:d.x2,y2:d.y2,stroke:'#47B1CC',
+    'stroke-width':1.3,'stroke-dasharray':'4 4'}));
+  [d.x1,d.x2].forEach(x=>pl.appendChild(el('line',{x1:x,y1:d.y1-6,x2:x,y2:d.y1+6,
+    stroke:'#47B1CC','stroke-width':1.3})));
+  pl.appendChild(txt('text',{x:(d.x1+d.x2)/2-40,y:d.y1-10,fill:'#47B1CC','font-size':10.5,
+    'font-family':'ui-monospace,monospace'},d.t));
+});
+
+fill('daily',DAILY.map(r=>[{v:r[0]},{v:r[1],cls:'num'},{v:r[2],cls:'num'},{v:r[3],cls:'num'}]));
+
+const sl=document.getElementById('shotlist');
+SHOTLIST.forEach(s=>{const li=document.createElement('li');li.textContent=s;sl.appendChild(li)});
+
+const ql=document.getElementById('questions');
+QUESTIONS.forEach(q=>{const li=document.createElement('li');li.textContent=q;ql.appendChild(li)});
+</script>
+</body>
+</html>
