@@ -120,7 +120,8 @@ VIN before ordering.
 
 **Turbo** — the `49177-` number on the compressor housing ID plate is unread, so no supplier
 option in `turbocharger-replacement.md` is confirmed as the right fitment yet. Photograph the
-plate, then get a recon-exchange quote. None of the 14 pre-fit checks have been done.
+plate, then get a recon-exchange quote. None of the pre-fit checks have been done — track
+them on the sheet's `Turbo Pre-Fit Checks` tab, which owns the state; the guide owns the why.
 
 **Electrical** — solar controller make/model/amp rating and what it's currently wired to;
 COB strip measured draw; whether the downlights dim; fuse block total rating; and the seven
