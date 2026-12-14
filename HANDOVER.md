@@ -16,10 +16,12 @@ python3.9 under `--user`.
 
 | Tab | gid | What it is |
 |---|---|---|
-| Parts Inventory | 301300786 | 153 rows. Master list. Column K = Status, added today. |
+| Parts Inventory | 301300786 | 162 rows. Master list. Column K = Status, added today. Rows 154–162 are Turbocharger, added 15 Dec. |
 | Fitted & Owned | 1738597984 | 23 rows. Everything bought, fitted or on order. Green = done, amber = pending. |
 | Work Done & Invoices | 1732422811 | Mechanic invoice, line by line, mapped to Parts Inventory rows. |
-| Do Not Buy - Wont Fit | 1415756334 | 7 rows. Tools that look right and aren't. Aiden created this tab; a duplicate I'd made was deleted. |
+| Do Not Buy - Wont Fit | 1415756334 | 8 rows. Tools and parts that look right and aren't. Aiden created this tab; a duplicate I'd made was deleted. |
+| Parts Replaced | 1801803204 | Empty. Aiden created it; nothing written to it yet. |
+| Turbo Pre-Fit Checks | 1888928883 | Added 15 Dec. 14 checks before a new turbo goes on, Status column per row. The repo guide owns the "why"; this tab owns the state. |
 
 The sheet is titled "1992" — the mechanic's invoice says build date **1991**. Not corrected
 yet because renaming a shared doc is Aiden's call.

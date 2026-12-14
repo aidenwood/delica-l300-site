@@ -25,7 +25,7 @@ P25W, 4D56 2.5L diesel, 4WD.**
 
 ### 1. Repair + parts reference — the public site
 
-Ten guides in `src/content/guides/`, rendered by Astro to a public reference site. This is
+Eleven guides in `src/content/guides/`, rendered by Astro to a public reference site. This is
 the part the repo exists for: an unofficial repair and parts reference for a vehicle whose
 documentation is scattered, Japanese, or behind a paywall.
 
@@ -34,6 +34,7 @@ documentation is scattered, Japanese, or behind a paywall.
 | `front-suspension-ball-joints.md` | 302 | Front suspension ball joint replacement, 4WD |
 | `parts-cross-reference.md` | 229 | Filters, belts, suspension — OEM ↔ aftermarket |
 | `front-wheel-bearing.md` | 170 | Front wheel bearing, 4WD, automatic free-wheeling hubs |
+| `turbocharger-replacement.md` | 125 | TD04 replacement — AU suppliers, prices, 13-point pre-fit checklist |
 | `steering-rack.md` | 94 | Power steering gear box — R&R, specs, rebuild |
 | `rear-brake-shoes.md` | 82 | Rear drum brake shoes, 4WD |
 | `lower-arm-bushings.md` | 70 | Front lower control arm bushings, 4WD |
@@ -116,6 +117,10 @@ the van is measured.
 **Parts** — re-scrape the front-end categories under the Starwagon SG record; sweep Repco
 and Supercheap for what OAP doesn't carry; verify the Amayama lower ball joints against the
 VIN before ordering.
+
+**Turbo** — the `49177-` number on the compressor housing ID plate is unread, so no supplier
+option in `turbocharger-replacement.md` is confirmed as the right fitment yet. Photograph the
+plate, then get a recon-exchange quote. None of the 14 pre-fit checks have been done.
 
 **Electrical** — solar controller make/model/amp rating and what it's currently wired to;
 COB strip measured draw; whether the downlights dim; fuse block total rating; and the seven

@@ -9,7 +9,16 @@
 ## Guides
 
 - [Front Suspension Ball Joint Replacement (4WD)](/guides/front-suspension-ball-joints): Full removal/installation procedure for upper and lower ball joints, torque specs, tools, and the sway-bar-disconnect clearance step the factory manual omits.
+- [Front Wheel Bearing Replacement (4WD, Automatic Free-Wheeling Hub)](/guides/front-wheel-bearing): Bearing replacement with automatic free-wheeling hubs, including the exact preload sequence, which is easy to get wrong.
+- [Front Lower Control Arm Bushing Replacement (4WD)](/guides/lower-arm-bushings): Replacing the front and rear bushings in the lower control arm.
 - [Stabilizer (Sway) Bar Removal (4WD)](/guides/stabilizer-bar): Removal and reinstall steps, torque spec.
+- [Rear Drum Brake Shoe Replacement (4WD)](/guides/rear-brake-shoes): Leading-and-trailing type shoes — torque specs, wear limits, full removal procedure.
+- [Power Steering Gear Box (Rack) — R&R, Specs, and Rebuild vs Replace](/guides/steering-rack): Removal and installation, plus the backlash spec that decides whether a rebuild is worth it.
+- [Radiator Replacement](/guides/radiator-replacement): Including the extra step for automatic transmissions with an ATF cooler line through the radiator tank.
+- [Air Cleaner / Intake Hose Removal (Diesel)](/guides/air-cleaner-diesel): Removing and reinstalling the air cleaner assembly and intake hose on a diesel.
+- [Turbocharger Replacement — Suppliers, Prices and the Pre-Fit Checklist](/guides/turbocharger-replacement): Australian supplier options and prices for a TD04 replacement turbo on the 4D56T, plus the 13 checks to do before the new unit goes on.
+- [Parts Cross-Reference — Filters, Belts, Suspension, Turbo, Gaskets](/guides/parts-cross-reference): OEM and aftermarket part numbers by brand — shocks, torsion bars, leaf springs, ball joints, filters, belts, turbo gaskets.
+- [Fuse Box Diagram (L300)](/guides/electrical-fuse-box): Every fuse position, amp rating, and the circuit it protects, as a readable table.
 
 ## Resources
 
@@ -21,3 +30,6 @@ Every guide cites its manual section and page range, and flags where community f
 notes fill a gap in the factory procedure. Torque values and step sequences are taken
 directly from the manufacturer's factory service manual; field notes are synthesized
 and attributed, not reproduced verbatim, from the cited forum thread.
+
+Supplier prices in the turbocharger guide are dated and go stale — they are a shortlist
+of who stocks what, not a live quote.
